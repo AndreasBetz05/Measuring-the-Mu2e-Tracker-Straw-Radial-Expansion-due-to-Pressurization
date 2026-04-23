@@ -1,0 +1,282 @@
+\documentclass[12pt,letterpaper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{setspace}
+\usepackage{parskip}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{authblk}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue,
+    citecolor=blue
+}
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{0.5em}{}
+
+\title{\textbf{Measuring the Mu2e Tracker Straw Radial Expansion due to Pressurization}}
+
+\author[1]{Andreas Betz}
+\author[2]{David Brown}
+\affil[1]{University of California, Berkeley (UCB)}
+\affil[2]{Lawrence Berkeley National Laboratory (LBNL)}
+
+\date{Version 1.0 \\ April 15, 2026 \\ Mu2e Doc-DB \#56524}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+
+\begin{abstract}
+We present a measurement of the radial expansion of an unconstrained Mu2e tracker straw under gas pressure. Close-packed arrays of straws must have an inter-straw spacing that allows for radial expansion to avoid distorting the array. We used Archimedes' principle to infer the radial expansion based on the water displaced by pressurizing a straw immersed in water. We find a linear relationship between radial expansion and pressure, as expected. Using the slope of a linear fit to our measurements, we find that the unconstrained Mu2e straws expand radially by 7.8 $\pm$ 0.4 \,$\mu$ mm under 1 \,atm of relative pressure, roughly a factor of 2 larger than expected from the measured axial expansion under tension, assuming the straw wall material is isotropic. The radial expansion of a pressurized straw under tension should be less than this, as axial tension causes radial contraction.
+\end{abstract}
+
+\newpage
+
+\section{Introduction}
+
+Reducing the inter-straw spacing improves the acceptance and redundancy of straw trackers. A close-packed array of pressurized (circular) straws has a 2-D packing fraction of $0.907$ (see Appendix ~\ref{app:packing}). This is the maximum possible acceptance for a close-packed circular straw tube tracker, given additional losses due to the straw wall thickness, mechanical constraints, and the minimum gas path length needed for a particle to create sufficient ionization to generate a signal. This number compares favorably with wire-cathode drift chambers. For comparison, the Mu2e tracker, with 1.25\,mm gaps between 5\,mm diameter straws, has a packing fraction of 0.58 (see Appendix ~\ref{app:packing}).
+
+When building a (nearly) close-packed straw tracker, the exact inter-straw spacing must be chosen to allow sufficient space for mechanical construction, creating a gas-tight seal, and for the eventual expansion of straws when they are pressurized. This note describes a direct measurement of the radial expansion of an unconstrained (not anchored at the ends) Mu2e straw under pressure.
+
+Given that the aluminized Mylar from which straws are made is elastic, they will expand when pressurized. Given the much larger surface area of the straw walls relative to their ends, the pressure forces and hence the expansion will be mostly radial. To get a rough estimate of the expected radial expansion, we can use the measured spring constant of linearly tensioned straws. Since the straw winding seams are not isotropic this may not be precise. Mu2e doc~7827 slide~4 presents a measurement of the linear straw fractional expansion of about $9 \times 10^{-6}$\,g$^{-1}$, or $9 \times 10^{-4}$\,N$^{-1}$. The axial force is distributed uniformly across the straw circumference $= 2\pi R$. Taking $R = 2.5$\,mm, that implies a fractional linear expansion coefficient per N per unit transverse length of:
+\[
+    dZ/Z = 9\times10^{-4}\,\text{N}^{-1} \times {2.5\pi\,\text{mm}} = 7.1\times10^{-3}\,(\text{N/mm})^{-1}.
+\]
+
+Static force analysis shows that a pressure $P$ in an infinite closed thin-walled cylinder causes a circumferential (azimuthal) force $F_\phi$ in the cylinder wall per unit axial length of $F_\phi = P \cdot R$. One atmosphere corresponds to $\approx 1\times10^5$\,Pa $= 0.1$\,N/mm$^2$. Thus 1\,atm of pressure will cause an azimuthal force of:
+\[
+     F_\phi = 0.1\,\text{N/mm}^2 \times 2.5\,\text{mm} = 0.25\,\text{N/mm}
+\]
+on the straw wall per unit length. Assuming the straw material is isotropic, that azimuthal force gives a fractional azimuthal expansion ($=$ fractional radial expansion) of:
+\[
+    dR/R = d\phi/\phi = 7.1\times10^{-3}\,(\text{N/mm})^{-1} \times 0.25\,\text{N/mm} = 1.8\times10^{-3}.
+\]
+This value agrees with an AI (Gemini) calculation of the fractional radial expansion of a 15\,$\mu$m thick Mylar wall tube under 1\,atm of $dR/R = 1.81\times10^{-3}$ (see Appendix~\ref{app:gemini1}). For $R = 2.5$\,mm that implies an absolute radial expansion of $4.4\times10^{-3}$\,mm, or 4.4\,$\mu$m.
+
+\section{Methodology}
+
+We used Archimedes' principle to measure the change in volume induced by pressurizing a straw immersed in water by measuring the change in water level. The straw volume change can be interpreted as a radial change through $V = \pi R^2 L$, where $L$ is the length of straw submerged in water. As long as the straw extends past the water surface, any change in straw length due to pressurization drops out. Assuming the volume change is small compared to the volume itself, we can differentiate that expression to obtain the change in straw radius:
+\begin{equation}
+    dR_\text{straw} = \frac{dV}{2\pi L \, R_\text{straw}} = 
+     dH \cdot \frac{A_\text{water}}{2\pi L \, R_\text{straw}}
+ \label{eqn:dr}
+\end{equation}
+where $A_\text{water}$ is the cross-sectional area of the water column, and $dH$ is the change in water column height. 
+
+We used a roughly 7\,mm ID clear plastic tube to hold the straw and water, giving a crude measurement of $A_\text{water} = \pi(R_\text{tube}^2 - R_\text{straw}^2) = 6\pi \text{mm}^2$. Thus the water column volume is roughly the same as the straw volume.
+
+We tested a spare Mu2e straw approximately 1.4\,m long. We sealed the straw by gluing barbed nylon inserts used for leak testing into both ends, and attaching those to 1\,mm ID tubing. The straw was verified to be leak-free by showing the pressure decay time constant was long ($>$10\,minutes) compared to the testing time. The straw was pressurized using pure N$_2$. The straw pressure was measured using an off-the-shelf dial manometer with $\approx 0.2$\,PSI accuracy and precision.
+
+The straw was inserted into the clear plastic tube, with one end flush with the end of the tube. That end of the straw was epoxied into the tube, forming a water-tight seal between the straw and the tube. A 1\,m rule was affixed to the tube with 0 at the bottom, starting at the epoxy seal. The tube and straw were oriented vertically. The test setup is shown in Figure~\ref{fig:testconfig}.
+
+We tested the straw with a water column $L \approx 1$\,m. The pressure on the straw due to the weight of the water varies with height, with a maximum value of 1.4\,PSI at the bottom. Given that 1\,atm $= 14.7$\,PSI, the pressure variation with height will have a small ($<$10\%) impact on our measurement. We initially inflated the straw to 3\,PSI, to prevent it from collapsing under the water pressure.
+
+We filled the tube with distilled water using a squeeze bottle, up to an initial height of 940\,mm, as shown in Figure~\ref{fig:filling}. The tube was tapped and shaken during filling to free all the trapped air bubbles. The straw pressure was then increased incrementally above the initial 3\,PSI, and the water column height was measured at each pressure point. The water column height was observed at the azimuthal position where the straw was maximally offset from the tube; where the straw met the tube radially, capillary action pulled water up into the straw-tube gap, making a water level measurement difficult. The lab temperature was 25\,°C. The measurements were made twice, 24\,hours apart, without changing the setup.
+
+\section{Measurement Results and Consistency Checks}
+
+The measurements of water column heights vs pressure are shown in figure \ref{fig:fit}. We extract the radial expansion using the slope of the water column height vs pressure.
+
+The water column gravitational pressure reduces the pressure across the straw wall, but since this pressure offset is the same for every measured pressure, it does not affect our value of $dH/dP$.
+
+We observe a small difference in intercept between the fits, possibly due to water evaporation overnight. The slopes of the 2 fits are consistent within errors.
+
+\subsection*{Linear Fit and Chi-Square Test}
+
+We performed a weighted least-squares linear fit to the water column height as a function of applied pressure, using weights $w_i = 1/\sigma_{H,i}^2$ where $\sigma_H = 0.5$\,mm is the height measurement uncertainty. The fit minimizes:
+\[
+    \chi^2 = \sum_{i=1}^{N} \frac{\bigl(H_i - m\,P_i - b\bigr)^2}{\sigma_{H,i}^2},
+\]
+with analytical solutions:
+\[
+    m = \frac{S\,S_{xy} - S_x\,S_y}{\Delta}, \qquad b = \frac{S_{xx}\,S_y - S_x\,S_{xy}}{\Delta},
+\]
+where $S = \sum w_i$, $S_x = \sum w_i P_i$, $S_y = \sum w_i H_i$, $S_{xx} = \sum w_i P_i^2$, $S_{xy} = \sum w_i P_i H_i$, and $\Delta = S\,S_{xx} - S_x^2$. The parameter uncertainties are $\sigma_m = \sqrt{S/\Delta}$ and $\sigma_b = \sqrt{S_{xx}/\Delta}$.
+
+The fit results are summarized in Table~\ref{tab:fitresults} and shown with residuals in Figure~\ref{fig:fit}.
+
+\begin{table}[H]
+\centering
+\caption{Weighted linear fit results for water column height vs.\ applied pressure.}
+\label{tab:fitresults}
+\begin{tabular}{lcc}
+\toprule
+Quantity & Value & Units \\
+\midrule
+Slope $m$ & $0.468 \pm 0.037$ & mm/psi \\
+Slope $m$ & $6.88 \pm 0.54$ & mm/atm \\
+Intercept $b$ & $938.35 \pm 0.45$ & mm \\
+$\chi^2$ & $1.23$ & --- \\
+Degrees of freedom ($N_\text{dof}$) & $3$ & --- \\
+$\chi^2 / N_\text{dof}$ & $0.41$ & --- \\
+$p$-value & $0.75$ & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The $\chi^2/N_\text{dof} = 0.41$ and $p$-value of 0.75 indicate the data are well described by a linear model and are fully consistent with the assigned measurement uncertainties. The residuals show no systematic trend (Figure~\ref{fig:fit}, lower panel).
+
+\subsection*{Derived Radial Expansion}
+
+The plastic tube is only roughly cylindrical. To get an accurate estimate of the water column area we measured the amount of water in the tube, finding a value of 15.1 grams, or a volume $V_\text{water} = 15.1\times 10^3 \, \text{mm}^3$. Given the measured water column height of 940 mm, this implies a water column transverse area
+\begin{equation}
+A_\text{water} = \frac{15.1 \text{mm}^3}{940 \text{mm}} = 16.1 \, \text{mm}^2
+\label{eqn:area}
+\end{equation}
+and a tube inner diameter of $D_\text{tube} = 2*\sqrt{\frac{16.1 }{\pi} \text{mm}^2 + 6.33 \text{mm}^2 } = 6.8\, \text{mm}$, consistent with our rough measurement.
+
+We use the average of the 2 fits to compute the water column height change vs pressure of $dH/dP = 0.485 \pm 0.026  \text{mm/PSI}$.  Combining equation \ref{eqn:dr} with equation \ref{eqn:area}, this slope implies a straw radial expansion under 1 Atmosphere (14.7 PSI) of pressure  
+\[
+dR =  0.485 \, \text{mm/PSI} \cdot \, 14.7 \text{PSI} \cdot \frac{16.1 \text{mm}^2}{2 \pi \cdot 940 \text{mm} \cdot 2.5 \text{mm}} = 7.8\times 10^{-3}\text{mm} = 7.8 \pm 0.4 \mu\text{m} 
+\]
+where the error on dR comes from propagating the error on the fitted value of dH/dP.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=3.0]{Experimental_setup.jpeg}
+    \caption{Test setup with author A. Betz.}
+    \label{fig:testconfig}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=4.0]{Tube_closeup.jpeg}
+    \caption{Tube filled with distilled water to an initial height of 940\,mm, with the straw pressurized to 3 PIS. The gas panel with manometer and flow regulator can be seen in the background.}
+    \label{fig:filling}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics{Water Column vs Pressure (twofits).png}
+    \caption{Graph of the measured water column height vs pressure, with linear regression fits. The orange data points were measured 24 hours before the blue. }
+    \label{fig:fit}
+\end{figure}
+
+\section{Conclusions}
+
+Our measurement of the unconstrained radial expansion of a straw under pressure finds a larger value than that predicted by the measured axial spring constant. This suggests that the straw material is not isotropic. One possible explanation is that, because the straw winding angle ($35^\circ$) is more axial than azimuthal, radial expansion puts more force on the seam, which may expand more than the bulk aluminized Mylar. Another possible explanation is that the straw material properties were affected by being immersed in water. The fact that the expansion measurement produced the same result after the straw soaked overnight tends to discount that hypothesis.
+
+For a straw under pressure and tension, the generalized Hooke's Law for thin-walled cylinders states that the radial expansion of the straw will be reduced from that of an unconstrained straw by an amount proportional to the axial strain. Thus the measured unconstrained radial expansion can be taken as an upper limit on the radial expansion of an axially tensioned straw. An AI (Gemini) calculation of the radial expansion of a 2.5\,mm radius, 15\,$\mu$m wall Mylar tube under 1\,atm pressure and 600\,g axial tension finds $3\,\mu$m (Appendix~\ref{app:gemini2}), or 68\% of the expansion without axial tension.
+
+Taken at face value, our measurement implies that a close-packed array of straws under tension will not experience mechanical distortion due to radial expansion if the straws are spaced with radial gaps of at least 8\,$\mu$m per straw. Taking into account axial tension induced radial contraction, that could be reduced to 5\,$\mu$m, assuming straws behave like pure Mylar. Other considerations, such as mechanical tolerances needed for robust manufacturing, will likely require larger straw gaps than these.
+
+While large effects seem unlikely and have not been observed in Mu2e, there is the possibility that straws under tension and pressure may curve due to asymmetries in their material, causing a radial displacement. Assuming the straws behave as tensioned strings, the restoring force needed to correct such a curvature is small, requiring 2\,g to correct a 1\,mm shift on the shortest straws. Curvature displacement should not be important in the close-packed straw arrays, as the straws in the array will naturally self-correct small random curvatures by pushing on each other.
+
+\appendix
+
+\section{Geometric Acceptance of a ``Close Packed'' Array of Straws with Additional Straw Spacing}
+\label{app:packing}
+
+The transverse cross-section of the active area of an array of close-packed straws is just circles set at the points of hexagons. The unit cell for this array is a triangle with side length $L$, with $60^\circ$ arcs of circles of radius $R$ at each apex. The fractional area of the unit cell inside the circular sections (the active fraction) is given by the area contained by the circular sections divided by the triangle area:
+\[
+    f = \frac{\tfrac{1}{2}\pi R^2}{\tfrac{1}{2}\cos(30^\circ)\,L^2} = \frac{2\pi R^2}{\sqrt{3}\,L^2}.
+\]
+
+\begin{itemize}
+    \item For $L = 2R$ (ideal close-packed): $f = \dfrac{\pi}{2\sqrt{3}} \approx 0.907$.
+    \item For $R = 2.5$\,mm and $L = 6.25$\,mm (Mu2e): $f = 0.58$.
+    \item For $L = 2(R + dR)$ with $dR \ll R$:
+    \[
+        f \approx \left(1 - \frac{2\,dR}{R}\right)\frac{\pi}{2\sqrt{3}}.
+    \]
+    For $dR = 15\,\mu$m (the Mu2e straw wall thickness) and $R = 2.5$\,mm: $f = 0.896$.
+\end{itemize}
+
+\section{Gemini Calculation: Fractional Radial Expansion Under 1\,atm Pressure}
+\label{app:gemini1}
+
+The radial expansion $\Delta R$ of a 15\,$\mu$m wall Mylar tube under 1\,atm of pressure is approximately $1.81\times10^{-3} \times R$, where $R$ is the original radius of the tube. For a tube with a radius of 1\,cm, the expansion is approximately 18.1\,$\mu$m.
+
+\subsection*{1. Given Parameters and Material Properties}
+
+\begin{itemize}
+    \item Internal pressure $P$: $1\,\text{atm} \approx 101{,}325$\,Pa.
+    \item Wall thickness $t$: $15\,\mu\text{m} = 15\times10^{-6}$\,m.
+    \item Young's modulus of Mylar $E$: $\approx 3.5$--$3.8$\,GPa; we use $3.8$\,GPa.
+    \item Poisson's ratio $\nu$: $\approx 0.37$--$0.40$; we use $0.40$.
+\end{itemize}
+
+\subsection*{2. Hoop Stress}
+
+For a thin-walled cylinder, the hoop stress is:
+\[
+    \sigma_h = \frac{P \cdot R}{t} = \frac{101{,}325\cdot R}{15\times10^{-6}} \approx (6.755\times10^9)\cdot R\,\text{Pa}.
+\]
+
+\subsection*{3. Radial Expansion}
+
+For a tube with closed ends:
+\[
+    \Delta R = \frac{R}{E}\bigl(\sigma_h - \nu\,\sigma_a\bigr), \qquad \sigma_a = \frac{\sigma_h}{2}.
+\]
+The simplified formula for radial displacement is:
+\[
+    \Delta R = \frac{P\,R^2}{E\,t}\left(1 - \frac{\nu}{2}\right).
+\]
+Substituting values:
+\[
+    \Delta R = \frac{101{,}325\cdot R^2}{(3.8\times10^9)(15\times10^{-6})}\,(0.8) \approx 1.42\times10^{-3}\cdot R^2.
+\]
+Using the strain relation $\epsilon_h = \Delta R / R$:
+\[
+    \boxed{\frac{\Delta R}{R} \approx 1.81\times10^{-3}.}
+\]
+
+\section{Gemini Calculation: Radial Expansion Under 1\,atm and 600\,g Axial Tension}
+\label{app:gemini2}
+
+For a Mylar tube with a 2.5\,mm radius, the radial expansion is approximately $2.99\,\mu$m.
+
+\subsection*{1. Input Parameters (SI units)}
+
+\begin{itemize}
+    \item Radius $R$: $2.5\,\text{mm} = 0.0025$\,m.
+    \item Wall thickness $t$: $15\,\mu\text{m} = 1.5\times10^{-5}$\,m.
+    \item Internal pressure $P$: $1\,\text{atm} = 101{,}325$\,Pa.
+    \item External axial tension $T_\text{ext}$: $600\,\text{g} \approx 5.886$\,N.
+    \item Young's modulus $E$: $\approx 3.5\,\text{GPa} = 3.5\times10^9$\,Pa.
+    \item Poisson's ratio $\nu$: $\approx 0.38$.
+\end{itemize}
+
+\subsection*{2. Hoop and Axial Stresses}
+
+\textbf{Hoop stress:}
+\[
+    \sigma_h = \frac{P\cdot R}{t} = \frac{101{,}325\times0.0025}{1.5\times10^{-5}} \approx 16.89\,\text{MPa}.
+\]
+
+\textbf{Axial stress} (external load + pressure end cap):
+\[
+    \sigma_{a,\text{ext}} = \frac{T_\text{ext}}{2\pi R t} = \frac{5.886}{2\pi\times0.0025\times1.5\times10^{-5}} \approx 24.98\,\text{MPa}.
+\]
+\[
+    \sigma_{a,\text{press}} = \frac{P\cdot R}{2t} \approx 8.44\,\text{MPa}.
+\]
+\[
+    \sigma_{a,\text{total}} = 24.98 + 8.44 = 33.42\,\text{MPa}.
+\]
+
+\subsection*{3. Radial Expansion}
+
+Using generalized Hooke's Law for thin-walled cylinders:
+\[
+    \Delta R = \frac{R}{E}\bigl(\sigma_h - \nu\,\sigma_a\bigr)
+    = \frac{0.0025}{3.5\times10^9}\bigl[16.89 - 0.38\times33.42\bigr]\times10^6
+\]
+\[
+    \Delta R \approx \frac{0.0025}{3.5\times10^9}\times(16.89 - 12.70)\times10^6
+    \approx \boxed{2.99\times10^{-6}\,\text{m} = 2.99\,\mu\text{m}.}
+\]
+
+\end{document}
